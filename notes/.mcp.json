@@ -2,10 +2,7 @@
   "mcpServers": {
     "notes": {
       "type": "http",
-      "url": "${user_config.api_url}",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://notes.jpwilliams.dev/api/v1/mcp"
     }
   }
 }

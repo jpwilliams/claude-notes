@@ -2,25 +2,10 @@
   "name": "notes",
   "displayName": "Notes",
   "description": "Keep notes in your own daily notebook at notes.jpwilliams.dev — your AI writes into the same graph you do, and reads it back next session.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": { "name": "Jack Williams", "url": "https://github.com/jpwilliams" },
   "homepage": "https://notes.jpwilliams.dev",
   "repository": "https://github.com/jpwilliams/claude-notes",
   "license": "MIT",
-  "keywords": ["notes", "memory", "notebook", "mcp"],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Notes API key",
-      "description": "Issue one on the Machine access page at notes.jpwilliams.dev (starts nk_). It is stored in your OS keychain, never in a settings file, and you can revoke it there at any time.",
-      "sensitive": true,
-      "required": true
-    },
-    "api_url": {
-      "type": "string",
-      "title": "Notes MCP endpoint",
-      "description": "Leave as-is unless you are running your own instance.",
-      "default": "https://notes.jpwilliams.dev/api/v1/mcp"
-    }
-  }
+  "keywords": ["notes", "memory", "notebook", "mcp"]
 }

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "A notebook your AI writes in — Notes (notes.jpwilliams.dev) as Claude Code tools.",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "notes",
       "source": "./notes",
       "description": "Keep notes in your own daily notebook — your AI writes into the same graph you do, and reads it back next session.",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": { "name": "Jack Williams" },
       "homepage": "https://notes.jpwilliams.dev",
       "license": "MIT",

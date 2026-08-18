@@ -18,12 +18,21 @@ with a link back to the conversation that produced it.
 /plugin install notes@claude-notes
 ```
 
-You will be asked for an API key. Issue one on the **🔑 Machine access** page at
-[notes.jpwilliams.dev](https://notes.jpwilliams.dev) — give it a name, because that name appears on
-every bullet it writes. Claude Code stores it in your OS keychain, never in a settings file.
+A browser opens. Sign in to the account you already have, read what the connection will be able to
+do, and **give it a name** — that name is what appears on every bullet it writes, so make it the thing
+you would want to read in the middle of a day's notes. "Work laptop" beats "Claude".
 
-That is the whole setup. The MCP connection comes with the plugin; there is no `claude mcp add` and no
-URL to paste.
+That is the whole setup. No key to issue, no key to paste, no keychain, no `claude mcp add` and no URL.
+You can disconnect it at any time from the **🔑 Machine access** page at
+[notes.jpwilliams.dev](https://notes.jpwilliams.dev), and it stops working immediately.
+
+## On the desktop app and the website
+
+The same connection, without the plugin. Add Notes as a custom connector using the URL
+`https://notes.jpwilliams.dev/api/v1/mcp` — the app discovers the rest and sends you to the same screen
+to approve it and name it. The plugin is worth having in the terminal because it carries a skill that
+teaches Claude _when_ to reach for the notebook; the connector on its own carries the tools and a
+shorter version of the same guidance.
 
 ## What it can do
 
@@ -46,34 +55,30 @@ Four tools, and a skill that teaches Claude when to reach for them.
 - **No corpus search.** Every read is bounded by shape rather than by a cap, which is what makes
   reading a project cost the same on a decade of notes as on a month.
 
-## What it reads, and how you control it
+## What it reads
 
-Each key carries a **read scope**, set on the Machine access page and changeable at any time without
-re-issuing:
+**Your whole notebook** — every day, every entity, every todo, including notes lifted out of meeting
+transcripts. That is what you are approving on the consent screen, and it says so in those words.
 
-- **Everything** (default) — your whole notebook.
-- **Everything except transcripts** — what you typed, but nothing that came out of a meeting
-  recording. Transcripts are other people's words, and the textbook injection carrier.
-- **Only its own notes** — a scratchpad. The agent reads back what it wrote and nothing else.
-
-It is enforced on the server, at the point the data is read. It is not a line in a tool description.
-
-A narrowed read says so, so an agent tells you _"I can only read notes I wrote myself"_ rather than
-_"you don't seem to have written anything"_.
+Append and read are all it gets, enforced on the server at the point the data is read rather than as a
+line in a tool description that a model may or may not honour.
 
 ## What you see
 
-Every bullet an agent writes is **visible in your day view and marked** with the key's name. Hover for
-the credential, the moment it wrote, and whatever the agent said about itself — its vendor, its model,
-the conversation it came from. Those last ones are self-reported and labelled as such; the key and the
-timestamp are ours.
+Every bullet an agent writes is **visible in your day view and marked** with the name you gave that
+connection. Hover for the credential, the moment it wrote, and whatever the agent said about itself —
+its vendor, its model, the conversation it came from. Those last ones are self-reported and labelled as
+such; the name and the timestamp are ours, which is the whole reason you name it rather than the
+application naming itself.
 
 **The mark records origin and never clears.** Editing an agent's bullet by hand does not make it
 yours — tidying one is the normal case, and a mark that vanished on first touch would be gone from
 most of them within a week. Deleting the bullet is the correction gesture.
 
 If you would rather read your day without them, 🔑 Machine access has a switch. Hidden runs leave a
-count behind where they were, so a day never quietly pretends nothing was written.
+count behind where they were, so a day never quietly pretends nothing was written. The same page lists
+every connection and disconnects one instantly — notes it already wrote stay exactly where they are,
+still marked with the name you gave it.
 
 ## Requires
 
