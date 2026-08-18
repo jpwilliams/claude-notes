@@ -29,12 +29,12 @@ URL to paste.
 
 Four tools, and a skill that teaches Claude when to reach for them.
 
-| Tool | What it does |
-|---|---|
-| `list_entities` | The shelf: every project, person and topic, most recently mentioned first. |
-| `get_entity` | One entity's page — its description, recent mentions with their sub-bullets, what it co-occurs with, its open todos. |
-| `get_day` | One day's page as markdown, plus its bullets with ids. |
-| `append_note` | Add bullets to a day. |
+| Tool            | What it does                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `list_entities` | The shelf: every project, person and topic, most recently mentioned first.                                           |
+| `get_entity`    | One entity's page — its description, recent mentions with their sub-bullets, what it co-occurs with, its open todos. |
+| `get_day`       | One day's page as markdown, plus its bullets with ids.                                                               |
+| `append_note`   | Add bullets to a day.                                                                                                |
 
 ## What it deliberately cannot do
 
@@ -58,8 +58,8 @@ re-issuing:
 
 It is enforced on the server, at the point the data is read. It is not a line in a tool description.
 
-A narrowed read says so, so an agent tells you *"I can only read notes I wrote myself"* rather than
-*"you don't seem to have written anything"*.
+A narrowed read says so, so an agent tells you _"I can only read notes I wrote myself"_ rather than
+_"you don't seem to have written anything"_.
 
 ## What you see
 
