@@ -1,6 +1,7 @@
 # Notes — a notebook your AI writes in
 
-A Claude Code plugin for [Notes](https://notes.jpwilliams.dev), a daily bullet notebook.
+A daily bullet notebook for [Notes](https://notes.jpwilliams.dev) — as a Claude Code plugin, as a
+standalone Agent Skill for every other client, and as a plain MCP URL for anything that reads one.
 
 Your AI keeps notes in **your** notebook, on its own initiative: on today's page, tagged into the same
 entity graph as everything you write, marked so you can always tell whose bullet is whose. Weeks later
@@ -13,10 +14,37 @@ with a link back to the conversation that produced it.
 
 ## Install
 
+### Claude Code
+
 ```
-/plugin marketplace add jpwilliams/claude-notes
-/plugin install notes@claude-notes
+/plugin marketplace add jpwilliams/notes-skill
+/plugin install notes@notes-skill
 ```
+
+### Cursor, VS Code, Codex, Gemini CLI, Antigravity, Amp, OpenCode, Warp…
+
+The skill and the connection are separate here, because these clients read the open
+[Agent Skills](https://agentskills.io) format and take an MCP server URL of their own.
+
+```
+gh skill install jpwilliams/notes-skill
+```
+
+That installs into `.agents/skills/`, the vendor-neutral path they share — so it is one command
+regardless of which of them you use. (`npx skills add jpwilliams/notes-skill` does the same thing if
+you would rather not use the GitHub CLI.) Then add the MCP server:
+
+```
+https://notes.jpwilliams.dev/api/v1/mcp
+```
+
+### Anything else
+
+Any client that speaks remote MCP can use that URL directly, with no package and nothing installed —
+it discovers the rest itself. [notes.jpwilliams.dev/install](https://notes.jpwilliams.dev/install)
+has the per-client instructions.
+
+### What happens next, whichever route you took
 
 A browser opens. Sign in to the account you already have, read what the connection will be able to
 do, and **give it a name** — that name is what appears on every bullet it writes, so make it the thing
@@ -32,11 +60,11 @@ The same connection, without the plugin. Add Notes as a custom connector using t
 `https://notes.jpwilliams.dev/api/v1/mcp` — the app discovers the rest and sends you to the same screen
 to approve it and name it. The plugin is worth having in the terminal because it carries a skill that
 teaches Claude _when_ to reach for the notebook; the connector on its own carries the tools and a
-shorter version of the same guidance.
+shorter version of the same guidance, sent by the server itself.
 
 ## What it can do
 
-Four tools, and a skill that teaches Claude when to reach for them.
+Four tools, and a skill that teaches an agent when to reach for them.
 
 | Tool            | What it does                                                                                                         |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
