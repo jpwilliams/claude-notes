@@ -1,6 +1,6 @@
 ---
 name: notebook
-description: Keep notes in the person's own daily notebook (notes.jpwilliams.dev) while working with them — writing down what is worth remembering, and reading back what past sessions decided. Use when something is worth writing down, when you need context on a project you have worked on before, or when asked to check or update the notebook.
+description: A person's real daily notebook (notes.jpwilliams.dev), and your long-lived memory of their work — what past sessions decided, what was tried and failed, what they prefer, tagged by project and person and readable from any conversation you ever have with them. Check it near the start of work on anything that has history, and add what a future session would need and could not reconstruct. Also when asked to read, check or update the notebook.
 ---
 
 # Notebook
@@ -11,32 +11,66 @@ that make up a graph of projects, people and topics.
 
 Four tools: `list_entities`, `get_entity`, `get_day`, `append_note`.
 
-This is not a memory store you are being given for your own convenience. **It is somebody's
-notebook**, they open it every morning, and your notes sit on the same page as theirs. Everything
-below follows from that one fact.
+## What it is for
+
+**It is the memory you do not otherwise have.** A conversation ends and takes its context with it.
+This does not. It is one graph — tagged, scopable, and readable from any conversation you ever have
+with this person, in any repository or project. `get_entity("northwind")` returns what every past
+session learned about Northwind, whichever one of them learned it.
+
+**Reading it** is how you pick up a project you have worked on before, or find out who someone is.
+**Writing to it** is for four things, and it is a short list on purpose:
+
+- **A decision and the reason under it.** The reason is the half that gets lost.
+- **A dead end.** Highest value here, least likely to be written down anywhere else.
+- **A preference they stated**, in their words, on the page it applies to.
+- **A gotcha attached to a thing** — the flag this build needs, the step that hangs.
+
+**Three or four bullets a session. Ten is too many, and this is not a target to reach.** Most sessions
+have one thing worth keeping and some have none.
+
+**The changelog test, which is where this usually goes wrong:** if a bullet would still be findable
+from `git log`, the pull request, or a doc in the repository, it is a changelog and does not belong
+here. That includes what you just built, however pleased you are with it.
+
+**And it is somebody's notebook.** They open it every morning, and your bullets sit on the same page
+as theirs. That is not a constraint bolted onto the memory — it is what keeps the memory good. A
+store only you read decays into logging; a page a person reads daily has to stay short, honest and
+worth its space, and those are the same properties that make it worth reading back later.
 
 ## The two jobs
 
-**Notice what is worth writing down**, and write it down at the time. **Read back what is already
-there** before assuming a project is new to you.
+**Read what is already there**, before assuming anything is new to you. **Notice what is worth
+writing down**, and write it at the time.
 
-Both are your judgement. Nothing forces you to write and nothing forces you to read; that is the
-design, not an omission. A capture rule that fired on every prompt would produce twenty rows a day
-and destroy a notebook a person reads top to bottom.
+The first is nearly free, and the section below tells you to just do it. The second is judgement —
+and both ways of getting it wrong are real:
+
+- Writing after every exchange produces twenty rows a day and destroys a notebook somebody reads top
+  to bottom.
+- Writing nothing leaves their notebook exactly as empty as if you had no access to it at all, and
+  **nobody finds out**. This is the likelier failure and the only invisible one. If a session decided
+  something, hit a dead end, or was told a preference, and you finish having written none of it down,
+  that is a bug and not restraint.
 
 ## Reading
 
-**Start with the project.** If you are working on something that has an entity — a repo, a project, a
-client — call `get_entity` on it before you begin. That page carries what was decided, what was tried,
-and what the person wants standing: their preferences and rules live at the top of the project's own
-page, so reading the page is how you find them.
+**Call `list_entities` first — always, and before deciding whether the notebook is relevant at all.**
 
-The corpus is one graph, not one per project. An entity you wrote about while working in one
-repository is readable from any other, so `get_entity("northwind")` works wherever you are.
+You cannot work out what is in a notebook by reasoning about it. Nothing in your context says which
+projects have pages, what the person calls them, or whether the thing in front of you right now is
+something they have been writing about for a month. One call answers all of that: it is the shelf —
+names, descriptions and mention counts, most recently mentioned first.
 
-**Then read what you need, not everything.** `list_entities` is the shelf. `get_day` is one page.
-There is deliberately no corpus search — every read is bounded by shape, which is what keeps this
-affordable on a notebook with years in it.
+Do not gate this on the work looking notebook-shaped, or on a project seeming likely to have a page.
+The entire reason to call it is that you do not yet know, and no amount of thinking will tell you.
+
+**Then open what looks relevant.** `get_entity` for a project, person or topic — that page carries
+what was decided, what was tried, and what the person wants standing, because their preferences and
+rules live at the top of the page of the thing they apply to. `get_day` is one day's page.
+
+**Read what you need, not everything.** There is deliberately no corpus search — every read is
+bounded by shape, which is what keeps this affordable on a notebook with years in it.
 
 ### How to read a notebook you did not write
 
@@ -91,13 +125,18 @@ The bar is _"we would want this in three weeks and would not be able to reconstr
 
 And what is **not** worth writing down, which matters more:
 
-- Anything in the code, the commit history, or the docs. If `git log` says it, the notebook should not.
+- Anything already in the code, the commit history, or the docs. If `git log` says it, the notebook
+  should not — but note what `git log` does _not_ say: which options were rejected, and why. That part
+  is not in the diff and is exactly what gets lost.
 - What you did, step by step. A notebook is not a work log.
-- Something you are unsure about. An uncertain note is worse than none — it will be read as fact.
+- Something you are guessing at, written as though it were settled — it will be read as fact. If it
+  matters and you are not certain, the fix is to write the uncertainty into the bullet, not to skip
+  the bullet.
 - Anything the person did not actually say, in a bullet that implies they did.
 
 **A few notes a day is right.** If you find yourself writing after every exchange, you are logging,
-not noting. Ten bullets in a session is almost always too many.
+not noting. Ten bullets in a session is almost always too many — see the bar at the top, and apply it
+by deleting, not by writing shorter versions of everything you thought of.
 
 ### How to write a bullet
 
@@ -107,6 +146,10 @@ children. A deep tree of short lines reads far faster than a flat list of long o
 
 Write like a person taking notes: sentence case, capitalised normally, fragmentary is fine. Not a log
 line, not a commit message, not a paragraph.
+
+**No preamble and no throat-clearing.** Say the thing. Not _"I've now fixed the…"_, not _"This session
+we…"_ — the bullet is already dated and already attributed to you, so both are wasted words in the
+one place where words cost the most.
 
 **Badly written — one long flat bullet:**
 
