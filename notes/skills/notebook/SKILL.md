@@ -141,8 +141,22 @@ by deleting, not by writing shorter versions of everything you thought of.
 ### How to write a bullet
 
 **Short bullets. Nest deeply.** One idea per bullet, with the detail underneath rather than in the
-same line. If a bullet runs past about fifteen words it is usually two bullets, or one bullet with
-children. A deep tree of short lines reads far faster than a flat list of long ones.
+same line. A deep tree of short lines reads far faster than a flat list of long ones. The bar:
+
+| words | verdict            |
+| ----- | ------------------ |
+| ~10   | solid. Aim here    |
+| ~15   | less ideal         |
+| 20+   | too much. Split it |
+
+**Needing more context is never a reason to write a longer line.** It is the reason `children` exists,
+and nesting costs you nothing — the whole tree goes in one call. A long bullet is not a bullet to
+trim; it is two bullets, or one with children under it.
+
+The tell is a comma-spliced second clause. _"X happened, and Y followed"_ is two bullets, Y under X.
+
+This one is enforced, not requested: a bullet over 200 characters is refused and the call writes
+nothing.
 
 Write like a person taking notes: sentence case, capitalised normally, fragmentary is fine. Not a log
 line, not a commit message, not a paragraph.
@@ -183,6 +197,11 @@ The notebook renders these differently and counts the outstanding ones, so a tas
 
 **Tag the top-level bullet, once.** Everything nested underneath belongs by implication, and the
 entity page shows a mention with its sub-bullets. Tagging every line is noise.
+
+**Write the tag into the sentence, not onto it.** A tag bolted to the front or the back of a line
+reads badly — `#northwind Shipped the merge fix` is a label with a sentence after it. The tag is a
+word in the sentence that happens to be an entity: _"Shipped the #northwind merge fix"_. If the line
+does not read naturally with the `#` removed, the tag is in the wrong place.
 
 **You can only use entities that already exist.** Call `list_entities` to see them. A `#tag` naming an
 entity that does not exist **rejects the whole call** — nothing is written — and the error lists what
