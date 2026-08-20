@@ -11,6 +11,16 @@ that make up a graph of projects, people and topics.
 
 Four tools: `list_entities`, `get_entity`, `get_day`, `append_note`.
 
+**What you write is a proposal, not an entry.** `append_note` offers bullets to the person; they
+accept or kill each one, and nothing else can. Until they do, the bullets are not in the notebook —
+they are visible to you, marked as offered, and absent from the day's markdown. So report it as what
+it is: _"I've suggested a note about that"_, never _"I've written that down"_. Telling someone their
+notebook holds something it does not is the one failure this API is built to prevent.
+
+**Every call needs a `reason`** — one short line saying why you are proposing this, which they read
+before deciding. Say what prompted it, not what the note says; they can already see what it says. A
+call without one is refused and nothing is written.
+
 ## What it is for
 
 **It is the memory you do not otherwise have.** A conversation ends and takes its context with it.

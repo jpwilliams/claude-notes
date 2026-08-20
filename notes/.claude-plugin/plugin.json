@@ -1,9 +1,12 @@
 {
   "name": "notes",
   "displayName": "Notes",
-  "description": "Keep notes in your own daily notebook at notes.jpwilliams.dev — your AI writes into the same graph you do, and reads it back next session.",
-  "version": "2.4.0",
-  "author": { "name": "Jack Williams", "url": "https://github.com/jpwilliams" },
+  "description": "Keep notes in your own daily notebook at notes.jpwilliams.dev \u2014 your AI writes into the same graph you do, and reads it back next session.",
+  "version": "2.5.0",
+  "author": {
+    "name": "Jack Williams",
+    "url": "https://github.com/jpwilliams"
+  },
   "homepage": "https://notes.jpwilliams.dev",
   "repository": "https://github.com/jpwilliams/notes-skill",
   "license": "MIT",

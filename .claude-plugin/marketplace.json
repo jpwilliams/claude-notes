@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "A notebook your AI writes in — Notes (notes.jpwilliams.dev), as a Claude Code plugin and as a standalone Agent Skill.",
-    "version": "2.4.0"
+    "version": "2.5.0"
   },
   "plugins": [
     {
       "name": "notes",
       "source": "./notes",
       "description": "Keep notes in your own daily notebook — your AI writes into the same graph you do, and reads it back next session.",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "author": { "name": "Jack Williams" },
       "homepage": "https://notes.jpwilliams.dev",
       "license": "MIT",
