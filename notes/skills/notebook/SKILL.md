@@ -166,7 +166,18 @@ name the same entity were creating permanent duplicates and rename doesn't exist
   - Rename/merge doesn't exist, so a duplicate is forever
 ```
 
-Append the parent first, then call `append_note` again with `parentBlockId` set to the id it returned.
+**Send the whole note in one call.** `bullets` is a tree: each bullet is `{"text": …, "type": …}`
+and may carry `children` of the same shape, to any depth. The example above is one `append_note`
+call, not three. Use `parentBlockId` only to hang a note under a bullet that is _already on the page_.
+
+**`type` is required on every bullet, and there is no shorthand.** Choose it:
+
+- `regular` — an ordinary note. Most bullets.
+- `point` — a task still to do. `point-made` — one already done. `point-cancelled` — one dropped.
+- `said-by-other` — something a person said, quoted.
+
+The notebook renders these differently and counts the outstanding ones, so a task written as a
+`regular` bullet is a task the person will never be reminded of.
 
 ### Tagging
 
